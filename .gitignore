@@ -1,0 +1,7 @@
+zig-out/**
+profile.json.gz
+.vscode
+counters.trace
+archive
+.zig-cache
+**/.DS_Store

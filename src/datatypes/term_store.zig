@@ -442,6 +442,8 @@ pub const TermStore = struct {
             if (local_frame) |elem| {
                 const meta_lhs = self.metadata.items[elem.t1];
                 const meta_rhs = self.metadata.items[elem.t2];
+                const loc_lhs: usize = meta_lhs.location;
+                const loc_rhs: usize = meta_rhs.location;
                 if (meta_lhs.arity != meta_rhs.arity) {result = false; break;}
                 switch (meta_lhs.arity) {
                     .NODE0 => {
@@ -453,7 +455,7 @@ pub const TermStore = struct {
                         if (meta_lhs.kind != meta_rhs.kind) {
                             result = false; break;
                         }
-                        try frame.append(temp_a, .{.t1 = self.node_1.nodes.items[elem.t1].child, .t2 = self.node_1.nodes.items[elem.t2].child});
+                        try frame.append(temp_a, .{.t1 = self.node_1.nodes.items[loc_lhs].child, .t2 = self.node_1.nodes.items[loc_rhs].child});
                     },
                     .NODE2 => {
                         if (meta_lhs.kind != meta_rhs.kind) {
@@ -461,8 +463,8 @@ pub const TermStore = struct {
                         }
                         inline for (0..2) |idx| {
                             try frame.append(temp_a, .{
-                                .t1 = self.node_2.nodes.items[elem.t1].children[2 - (idx + 1)], 
-                                .t2 = self.node_2.nodes.items[elem.t2].children[2 - (idx + 1)]});
+                                .t1 = self.node_2.nodes.items[loc_lhs].children[2 - (idx + 1)], 
+                                .t2 = self.node_2.nodes.items[loc_rhs].children[2 - (idx + 1)]});
                         }
                     },
                     .NODE3 => {
@@ -471,8 +473,8 @@ pub const TermStore = struct {
                         }
                         inline for (0..3) |idx| {
                             try frame.append(temp_a, .{
-                                .t1 = self.node_3.nodes.items[elem.t1].children[3 - (idx + 1)], 
-                                .t2 = self.node_3.nodes.items[elem.t2].children[3 - (idx + 1)]});
+                                .t1 = self.node_3.nodes.items[loc_lhs].children[3 - (idx + 1)], 
+                                .t2 = self.node_3.nodes.items[loc_rhs].children[3 - (idx + 1)]});
                         }
                     },
                     .NODEN => {

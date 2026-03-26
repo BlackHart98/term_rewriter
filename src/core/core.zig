@@ -18,6 +18,11 @@ pub const StringInterner = common.StringInterner;
 pub const Metadata = term_store.Metadata;
 pub const StringId = common.StringId;
 
+// Strategy compiler
+pub const Compiler = strategy.Compiler;
+pub const StrategyV2 = strategy.StrategyV2;
+pub const Instr = strategy.Instr;
+
 pub const ResultFrame = struct {
     constructor:   u16,
     children:      []TermId,
